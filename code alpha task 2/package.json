@@ -1,0 +1,12 @@
+{
+  "name": "modern-calculator-app",
+  "version": "1.0.0",
+  "description": "Fully functional calculator web app with nice UI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

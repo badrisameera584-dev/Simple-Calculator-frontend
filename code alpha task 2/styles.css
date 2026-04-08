@@ -1,0 +1,207 @@
+:root {
+  --bg: #f5f6fb;
+  --card: #ffffff;
+  --text: #2c3e50;
+  --muted: #7f8c8d;
+  --primary: #4a90e2;
+  --secondary: #34495e;
+  --shadow: 0 8px 25px rgba(44, 62, 80, 0.12);
+}
+
+[data-theme='dark'] {
+  --bg: #141a24;
+  --card: #1d2734;
+  --text: #ecf0f1;
+  --muted: #95a5a6;
+  --primary: #3ec8ac;
+  --secondary: #a3b2c7;
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #ffeceb;
+  background-image: radial-gradient(circle at 20% 20%, rgba(255, 0, 80, 0.25) 0%, transparent 20%),
+                    radial-gradient(circle at 80% 30%, rgba(255, 0, 80, 0.25) 0%, transparent 18%),
+                    radial-gradient(circle at 50% 70%, rgba(255, 0, 80, 0.25) 0%, transparent 22%),
+                    linear-gradient(135deg, #ffeceb 0%, #fff7f9 100%);
+  background-size: 180px 180px, 120px 120px, 150px 150px, cover;
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff1f5a' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+  opacity: 0.15;
+  background-repeat: repeat;
+  z-index: -1;
+}
+
+.app-container {
+  width: min(100%, 420px);
+  padding: 20px;
+}
+
+.calculator-card {
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toolbar h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--secondary);
+}
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  background: var(--bg);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.05);
+}
+
+.display-panel {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 15px;
+  min-height: 100px;
+  display: grid;
+  gap: 6px;
+}
+
+.calc-history {
+  color: var(--muted);
+  font-size: 0.88rem;
+  min-height: 20px;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.screen {
+  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  text-align: right;
+  font-weight: 700;
+  padding-right: 4px;
+  word-wrap: break-word;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  padding: 18px;
+  cursor: pointer;
+  outline: none;
+  color: var(--text);
+  transition: transform 0.1s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  user-select: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-ac {
+  background: #ffafca;
+  color: #fff;
+}
+
+.btn-op {
+  background: #f7c7dd;
+  color: #fff;
+}
+
+.btn-equal {
+  grid-row: span 2;
+  background: #ff8fb3;
+  color: #fff;
+}
+
+.number {
+  background: #ffffff;
+  color: #d6336c;
+  border: 1px solid #ffdce6;
+}
+
+.history-box {
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 12px;
+  padding: 10px;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.history-box h2 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: var(--secondary);
+}
+
+#historyList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#historyList li {
+  font-size: 0.9rem;
+  color: var(--muted);
+  padding: 3px 1px;
+}
+
+@media (max-width: 480px) {
+  .btn {
+    padding: 14px;
+    font-size: 1rem;
+  }
+
+  .style-card {
+    padding: 12px;
+  }
+}
